@@ -45,6 +45,10 @@ Starting with the [Google Maps API Overview](https://developers.google.com/maps/
 
 The `index.html` will display the map, select options and a list of the locations.
 
+**NOTE: Google Maps requires and unique API Key.**
+
+Instructions can be found at [Udacity Class for Google Maps](https://classroom.udacity.com/nanodegrees/nd001/parts/c3e7b0d6-ffef-4421-b5fc-6df10fd0a1ae/modules/a2527452-bb9f-431c-bfa7-a20b17992650/lessons/8304370457/concepts/2fb18c4e-5344-43e3-bb98-638a940e8158). 
+
 ```
 <!DOCTYPE html>
 <html>
@@ -210,6 +214,27 @@ function initMap() {
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533674648/neighborhood_map_2_r9doda.png)
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533674654/neighborhood_map_1_yabpxy.png)
 ***
+
+## 3. Adding Map Markers
+
+Let's add a marker for Holland Park to the map in `scripts.js`.
+
+```
+function initMap() {
+  // The location of Holland Park
+  var hollandPark = {lat: 51.5030, lng: -0.2030};
+  // The map, centered at Holland Park
+  var map = new google.maps.Map(
+      document.getElementById('map'), {zoom: 15, center: hollandPark});
+  // The marker, positioned at Uluru
+  var marker = new google.maps.Marker({position: hollandPark, map: map});
+}
+```
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533675679/neighborhood_map_3_lrkfir.png)
+***
+
 
 ## Resources
 
