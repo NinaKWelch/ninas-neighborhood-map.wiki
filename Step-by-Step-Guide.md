@@ -204,11 +204,18 @@ var map;
 
 function initMap() {
 	map = new google.maps.Map(document.getElementById('map'), {
-		center: {lat: 51.5030, lng: -0.2030},
+		center: {lat: 51.501757, lng: -0.203186},
 		zoom: 15
 	});
 }
 ```
+
+The coordinates for specific location can be found [here](https://google-developers.appspot.com/maps/documentation/utils/geocoder/).
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/v1533677418/neighborhood_map4_sqg46q.png)
+***
+
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533674648/neighborhood_map_2_r9doda.png)
@@ -222,7 +229,7 @@ Let's add a marker for Holland Park to the map in `scripts.js`.
 ```
 function initMap() {
   // The location of Holland Park
-  var hollandPark = {lat: 51.5030, lng: -0.2030};
+  var hollandPark = {lat: 51.501757, lng: -0.203186};
   // The map, centered at Holland Park
   var map = new google.maps.Map(
       document.getElementById('map'), {zoom: 15, center: hollandPark});
