@@ -1,8 +1,8 @@
-## Location
+## 1. App Location
 
-I will focus on what you can do in [Holland Park](https://foursquare.com/v/holland-park/4ac518cef964a52027a620e3), London. 
+This Neighborhood Map will focus on what you can do in [Holland Park](https://foursquare.com/v/holland-park/4ac518cef964a52027a620e3), London. 
 
-The selection includes:
+The selection includes 5 categories and 10 locations:
 
 Museum
 * [The Design Museum](https://foursquare.com/v/the-design-museum/57d5606a498e432cab0a7099)
@@ -24,10 +24,194 @@ Garden
 * [Kyoto Garden](https://foursquare.com/v/kyoto-garden/4bd46b546f6495212c426dec)
 * [Lord Holland's Pond](https://foursquare.com/explore?mode=url&ne=51.50933%2C-0.193141&q=Lord%20Holland%27s%20Pond&sw=51.493969%2C-0.215456)
 
-I will use Google Maps and Foursquare for location information.
+The locations are shown on **Google Maps** and the location information is provided by **Foursquare**.
 
+## 2. Rapid Prototyping
 
+Starting with the [Google Maps API Overview](https://developers.google.com/maps/documentation/javascript/tutorial), let's create a basic folder structure with the most basic layout required.
+
+```
+- neighborhood-map
+  - css
+    - styles.css
+  - img
+    - holland-park_kyoto-garden.jpg
+  - js
+    - scripts.js
+  README.md
+  index.html
+  location-info.html
+```
+
+The `index.html` will display the map, select options and a list of the locations.
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Holland Park</title>
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="main-nav"><a href="index.html"><h1>Holland Park</h1></a></div>
+
+    <div class="map-container">
+      <div id="map"></div>
+    </div>
+
+    <div class="filter-options">
+      <select>
+        <option value="All">All</option>
+        <option value="Food">Food</option>
+        <option value="Fun">Fun</option>
+        <option value="Garden">Garden</option>
+        <option value="Museum">Museum</option>
+        <option value="Muisc">Music</option>
+      </select>
+    </div>
+
+    <div class="main-container">
+      <div>
+        <ul>
+          <li>Holland Park Cafe</li>
+          <li>Holland Park Playground</li>
+          <li><a href="location-info.html">Kyoto Garden</a></li>
+          <li>Lord Holland's Pond</li>
+          <li>Leighton House Museum</li>
+          <li>The Belvedere</li>
+          <li>The Design Museum</li>
+          <li>The Orangery</li>
+          <li>Tortoises with Triangle</li>
+          <li>Opera Holland Park</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer>Copyright. All rights reserved.</footer>
+
+    <!-- Javascript -->
+    <script src="js/scripts.js"></script>
+
+    <!-- Google Maps API-->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBEebNuPToeZlDMcVVggVAxAwc3NTnNB_4&callback=initMap"
+    async defer></script>
+
+  </body>
+</html>
+```
+
+The `location-info.html` page will have an image and a description.
+
+```
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Kyoto Garden</title>
+    <meta name="viewport" content="initial-scale=1.0">
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="main-nav"><a href="index.html"><h1>Holland Park</h1></a></div>
+
+    <div>
+      <img src="img/holland-park_kyoto-garden.jpg">
+      <div class="main-container">
+        <h2>Kyoto Garden</h2>
+
+        <p>If the idea of a tranquil Japanese retreat tickles your fancy then try Kyoto Gardens in Holland Park. The idyllic oasis was a gift from the Kyoto Chamber of Commerce, in recognition of the Japan Festival held in London in 1992.</p>
+        <p>It is exceptionally maintained with beautiful waterfalls, Bonsai trees and a pond (with a bright orange fish) which really does make you feel like you are away from the city.</p>
+      </div>
+    </div>
+
+    <footer>Copyright. All rights reserved.</footer>
+
+    <!-- Javascript -->
+    <script src="js/scripts.js"></script>
+
+    <!-- Google Maps API-->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBEebNuPToeZlDMcVVggVAxAwc3NTnNB_4&callback=initMap"
+    async defer></script>
+
+  </body>
+</html>
+```
+
+The `styles.css` includes a basic layout.
+
+```
+/* Optional: Makes the sample page fill the window. */
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: 16px;
+}
+
+footer,
+.filter-options {
+  padding: 1em;
+  background: #ccc;
+}
+
+img {
+  width: 100%;
+}
+
+h1,
+h2 {
+  font-size: 1.2em;
+  text-align: center;
+}
+
+select {
+  width: 80%;
+  margin-left: 10%;
+}
+
+/* Always set the map height explicitly to define the size of the div
+ * element that contains the map. */
+#map {
+  height: 100%;
+}
+
+.main-nav {
+  height: 35px;
+}
+
+.map-container {
+  width: 100%;
+  height: 300px;
+}
+
+.main-container {
+ margin: 1em 0.5em;
+}
+```
+
+And the `scripts.js` has the co-ordinates and zoom level for the map.
+
+```
+//Google Maps
+
+var map;
+
+function initMap() {
+	map = new google.maps.Map(document.getElementById('map'), {
+		center: {lat: 51.5030, lng: -0.2030},
+		zoom: 15
+	});
+}
+```
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533674648/neighborhood_map_2_r9doda.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533674654/neighborhood_map_1_yabpxy.png)
+***
 
 ## Resources
 
 * [Holland Park Info](https://www.rbkc.gov.uk/leisure-and-culture/parks/holland-park)
+* [style idea](http://toworkorplay.com/play/social-life/live-london/londons-best-picnic-spots/)
