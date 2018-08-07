@@ -1,9 +1,17 @@
 ## Location
 
-I will focus on what you can do in Holland Park, London. The places of interest are:
+I will focus on what you can do in Holland Park, London. 
+
+The selection will include:
+
+Museums
+- The Design Museum
+- []()
+- []()
+- []()
 
 Holland Park
-The Design Museum
+
 The Orangery
 Kyoto Garden
 Safestay Hostel
