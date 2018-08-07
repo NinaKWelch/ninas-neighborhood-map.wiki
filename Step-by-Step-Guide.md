@@ -28,4 +28,6 @@ I will use Google Maps and Foursquare for location information.
 
 
 
+## Resources
 
+* [Holland Park Info](https://www.rbkc.gov.uk/leisure-and-culture/parks/holland-park)
