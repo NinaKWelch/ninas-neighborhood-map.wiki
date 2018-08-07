@@ -195,7 +195,7 @@ select {
 }
 ```
 
-And the `scripts.js` has the co-ordinates and zoom level for the map.
+And the `scripts.js` has the coordinates and zoom level for the map.
 
 ```
 //Google Maps
@@ -205,7 +205,7 @@ var map;
 function initMap() {
 	map = new google.maps.Map(document.getElementById('map'), {
 		center: {lat: 51.501757, lng: -0.203186},
-		zoom: 15
+		zoom: 14
 	});
 }
 ```
@@ -216,6 +216,7 @@ The coordinates for specific location can be found [here](https://google-develop
 ![](http://res.cloudinary.com/ninaw/image/upload/v1533677418/neighborhood_map4_sqg46q.png)
 ***
 
+That's it. Quick and easy!
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533674648/neighborhood_map_2_r9doda.png)
@@ -224,17 +225,38 @@ The coordinates for specific location can be found [here](https://google-develop
 
 ## 3. Adding Map Markers
 
-Let's add a marker for Holland Park to the map in `scripts.js`.
+Let's test markers by adding one for Holland Park to the map.
 
 ```
 function initMap() {
-  // The location of Holland Park
-  var hollandPark = {lat: 51.501757, lng: -0.203186};
+  // The coordinates for Holland Park
+  var hollandPark = {
+    lat: 51.501757,
+    lng: -0.203186
+  };
+
   // The map, centered at Holland Park
-  var map = new google.maps.Map(
-      document.getElementById('map'), {zoom: 15, center: hollandPark});
-  // The marker, positioned at Uluru
-  var marker = new google.maps.Marker({position: hollandPark, map: map});
+  var map = new google.maps.Map(document.getElementById('map'), {
+    zoom: 14,
+    center: hollandPark
+  });
+
+  // The marker, positioned at Holland Park
+  var marker = new google.maps.Marker({
+    position: hollandPark,
+    map: map,
+    title: 'Holland Park'
+  });
+
+  // Info window popup for when a marker is clicked
+  var infoWindow = new google.maps.InfoWindow({
+    content: 'Great place for a picnic!'
+  });
+
+  // Event listener for a marker being clicked
+  marker.addListener('click', function() {
+    infoWindow.open(map, marker);
+  });
 }
 ```
 
