@@ -49,6 +49,12 @@ The `index.html` will display the map, select options and a list of the location
 
 Instructions can be found at [Udacity Class for Google Maps](https://classroom.udacity.com/nanodegrees/nd001/parts/c3e7b0d6-ffef-4421-b5fc-6df10fd0a1ae/modules/a2527452-bb9f-431c-bfa7-a20b17992650/lessons/8304370457/concepts/2fb18c4e-5344-43e3-bb98-638a940e8158). 
 
+The coordinates for specific location can be found [here](https://google-developers.appspot.com/maps/documentation/utils/geocoder/).
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/v1533677418/neighborhood_map4_sqg46q.png)
+***
+
 ```
 <!DOCTYPE html>
 <html>
@@ -210,12 +216,6 @@ function initMap() {
 }
 ```
 
-The coordinates for specific location can be found [here](https://google-developers.appspot.com/maps/documentation/utils/geocoder/).
-
-***
-![](http://res.cloudinary.com/ninaw/image/upload/v1533677418/neighborhood_map4_sqg46q.png)
-***
-
 That's it. Let's see how it looks.
 
 ***
@@ -256,11 +256,156 @@ function initMap() {
   });
 }
 ```
+
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533675679/neighborhood_map_3_lrkfir.png)
 ***
 
-That works. We need markers for all locations, so let's create an array for them.
+That works. We need markers for all locations, so let's change the code and create markers and popup info windows for them.
+
+```
+//Google Maps
+
+var map;
+var markers = [];
+
+function initMap() {
+  // Create a new map - only center and zoom are required
+  map = new google.maps.Map(document.getElementById('map'), {
+    center: {lat: 51.501757, lng: -0.203186},
+    zoom: 15
+  });
+
+  var locations = [
+    {
+      title: 'Holland Park Cafe',
+      location: {
+        lat: 51.502042,
+        lng: -0.203067
+      }
+    },
+    {
+      title: 'Holland Park Playground',
+      location: {
+        lat: 51.502208,
+        lng: -0.205809
+      }
+    },
+    {
+      title: 'Kyoto Garden',
+      location: {
+        lat: 51.502992,
+        lng: -0.20469
+      }
+    },
+      {
+      title: 'Lord Holland\'s Pond',
+      location: {
+        lat: 51.503225,
+        lng: -0.203667
+      }
+    },
+      {
+      title: 'Leighton House Museum',
+      location: {
+        lat: 51.49869,
+        lng: -0.203021
+      }
+    },
+      {
+      title: 'The Belvedere',
+      location: {
+        lat: 51.501819,
+        lng: -0.204205
+      }
+    },
+      {
+      title: 'The Design Museum',
+      location: {
+        lat: 51.499897,
+        lng: -0.200244
+      }
+    },
+      {
+      title: 'The Orangery',
+      location: {
+        lat: 51.501679,
+        lng: -0.204083
+      }
+    },
+      {
+      title: 'Tortoises with Triangle',
+      location: {
+        lat: 51.503729,
+        lng: -0.207339
+      }
+    },
+      {
+      title: 'Opera Holland Park',
+      location: {
+        lat: 51.502433,
+        lng: -0.202219
+      }
+    }
+  ];
+
+  var largeInfoWindow = new google.maps.InfoWindow();
+  var bounds = new google.maps.LatLngBounds();
+
+  //create markers for the locations array objects
+  for (var i = 0; i < locations.length; i++) {
+    // Get marker info
+    var position = locations[i].location;
+    var title = locations[i].title;
+
+    // Create markers
+    var marker = new google.maps.Marker({
+      map: map,
+      position: position,
+      title: title,
+      animation: google.maps.Animation.DROP,
+      id: i
+    });
+
+    // Create marker array
+    markers.push(marker);
+
+    // Extend teh boundaries of the map for each marker
+    bounds.extend(marker.position);
+
+    // Event listener for markers
+    marker.addListener('click', function() {
+      populateInfoWindow(this, largeInfoWindow);
+    });
+  }
+
+  // Open info window when marker is clicked
+  // Only one window can be open at any time
+  function populateInfoWindow(marker, infoWindow) {
+    // Check that info window for the marker is not open
+    if (infoWindow.marker != marker) {
+      infoWindow.marker = marker;
+      infoWindow.setContent('<div>' + marker.title + '</div>');
+      infoWindow.open(map, marker);
+      // Clear marker property in window is closed
+      infoWindow.addListener('closeclick', function() {
+        infoWindow.setMarker(null);
+      });
+    }
+    map.fitBounds(bounds);
+  }
+}
+```
+
+***
+Image
+***
+
+For now, this is enough, but later on we can integrate a street view and images (lesson 7:12).
+
+The [Google Street View Image API](https://developers.google.com/maps/documentation/maps-static/intro) lets you embed a static (non-interactive) Street View panorama or thumbnail into your web page, without the use of JavaScript.
+
+Link could look something like [this](http://maps.googleapis.com/maps/api/streetview?location=41.40404,2.17513&size=500x500&heading=220&fov=70&pitch=40). **Pitch** and **heading** detrmine teh camera angel form reference point. 
 
 ## Location info
 
@@ -274,6 +419,8 @@ That works. We need markers for all locations, so let's create an array for them
 * [The Orangery](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DThe%2520Orangery%252C%2520holland%2520park%252C%2520london)
 * [Tortoises with Triangle](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DTortoises%2520with%2520Triangle%2520holland%2520park%252C%2520london)
 * [Opera Holland Park](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DOpera%2520Holland%2520Park%252C%2520holland%2520park%252C%2520london)
+
+There are also [API Libraries](https://developers.google.com/maps/documentation/javascript/libraries) to check out.
 
 ## Resources
 
