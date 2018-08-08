@@ -257,10 +257,6 @@ function initMap() {
 }
 ```
 
-***
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533675679/neighborhood_map_3_lrkfir.png)
-***
-
 That works. We need markers for all locations, so let's change the code and create markers and popup info windows for them.
 
 ```
@@ -398,7 +394,8 @@ function initMap() {
 ```
 
 ***
-Image
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533675679/neighborhood_map_3_lrkfir.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533728492/neighborhood_map_4_gorbtx.png)
 ***
 
 For now, this is enough, but later on we can integrate a street view and images (lesson 7:12).
@@ -406,6 +403,12 @@ For now, this is enough, but later on we can integrate a street view and images 
 The [Google Street View Image API](https://developers.google.com/maps/documentation/maps-static/intro) lets you embed a static (non-interactive) Street View panorama or thumbnail into your web page, without the use of JavaScript.
 
 Link could look something like [this](http://maps.googleapis.com/maps/api/streetview?location=41.40404,2.17513&size=500x500&heading=220&fov=70&pitch=40). **Pitch** and **heading** detrmine teh camera angel form reference point. 
+
+There are also [API Libraries](https://developers.google.com/maps/documentation/javascript/libraries) to check out.
+
+## 4. Filtering locations
+
+
 
 ## Location info
 
@@ -420,7 +423,6 @@ Link could look something like [this](http://maps.googleapis.com/maps/api/street
 * [Tortoises with Triangle](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DTortoises%2520with%2520Triangle%2520holland%2520park%252C%2520london)
 * [Opera Holland Park](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DOpera%2520Holland%2520Park%252C%2520holland%2520park%252C%2520london)
 
-There are also [API Libraries](https://developers.google.com/maps/documentation/javascript/libraries) to check out.
 
 ## Resources
 
