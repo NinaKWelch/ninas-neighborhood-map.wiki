@@ -404,6 +404,120 @@ The [Google Street View Image API](https://developers.google.com/maps/documentat
 
 There are also [API Libraries](https://developers.google.com/maps/documentation/javascript/libraries) to check out.
 
+## 4. Creating React Project
+
+We have a basic layout for the app, but nothing apart form the markers are working. This is a good time to [set up a React project](https://reactjs.org/docs/create-a-new-react-app.html).
+
+Go to the project root directory on command line terminal and run `npx create-react-app my-app`.
+
+This creates a `my-app` folder in the root directory. This way we can keep the current files for the time being.
+
+Run `cd my-app` from the document root folder and then `npm start` so start the server.
+
+I also installed few other dependencies, in case they will be needed later.
+
+```
+{
+  ...
+  "dependencies": {
+    ...
+    "ajv-keywords": "^3.2.0",
+    "escape-string-regexp": "^1.0.5",
+    "form-serialize": "^0.7.2",
+    "prop-types": "^15.6.2",
+    "sort-by": "^1.2.0"
+  },
+  ...
+}
+```
+
+Now, let's recreate the layout we used in the prototype `index.html` in `App.js`.
+
+```
+import React, { Component } from 'react';
+import './App.css';
+
+class App extends Component {
+  render() {
+    return (
+      <div className="App">
+        <div class="main-nav">
+         <a href="index.html"><h1>Holland Park</h1></a>
+        </div>
+
+        <div class="map-container">
+          <div id="map"></div>
+        </div>
+
+        <div class="filter-options">
+          <select>
+            ...
+          </select>
+        </div>
+
+        <div class="main-container">
+          <div>
+            <ul id="places-list">
+              ...
+            </ul>
+          </div>
+        </div>
+
+        <footer>Copyright. All rights reserved.</footer>
+
+      </div>
+    );
+  }
+}
+```
+
+For styles, we need to copy the CSS to `index.css`.
+
+## 5. Loading Google Map React
+
+I will be using [Google Map React](https://github.com/google-map-react/google-map-react) dependency for the maps.
+To install, go to the `my-apps` folder and run `npm install --save google-map-react`.
+
+
+
+```
+{
+  ...
+  "dependencies": {
+    "ajv-keywords": "^3.2.0",
+    "escape-string-regexp": "^1.0.5",
+    "form-serialize": "^0.7.2",
+    "google-map-react": "^1.0.6",
+    "prop-types": "^15.6.2",
+    "react": "^16.4.2",
+    "react-dom": "^16.4.2",
+    "react-scripts": "1.1.4",
+    "sort-by": "^1.2.0"
+  },
+  ...
+}
+```
+
+Once Google Map React has been installed. We can load the map to the app. 
+
+
+
+Let's create a `ParkMap.js` component for the map inside the `scr` folder and add this code.
+
+```
+
+```
+
+
+
+
+
+
+
+
+
+
+*** OLD
 ## 4. Filtering Locations
 
 Next, we need to filter the locations based on the five categories.
