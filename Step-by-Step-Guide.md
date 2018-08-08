@@ -400,14 +400,35 @@ function initMap() {
 
 For now, this is enough, but later on we can integrate a street view and images (lesson 7:12).
 
-The [Google Street View Image API](https://developers.google.com/maps/documentation/maps-static/intro) lets you embed a static (non-interactive) Street View panorama or thumbnail into your web page, without the use of JavaScript.
-
-Link could look something like [this](http://maps.googleapis.com/maps/api/streetview?location=41.40404,2.17513&size=500x500&heading=220&fov=70&pitch=40). **Pitch** and **heading** detrmine teh camera angel form reference point. 
+The [Google Street View Image API](https://developers.google.com/maps/documentation/maps-static/intro) lets you embed a static (non-interactive) Street View panorama or thumbnail into your web page, without the use of JavaScript.Link could look something like [this](http://maps.googleapis.com/maps/api/streetview?location=41.40404,2.17513&size=500x500&heading=220&fov=70&pitch=40). 
 
 There are also [API Libraries](https://developers.google.com/maps/documentation/javascript/libraries) to check out.
 
-## 4. Filtering locations
+## 4. Filtering Locations
 
+Next, we need to filter the locations based on the five categories.
+
+Let's create a new `locations.json` file for `locations` object with some basic info.
+
+```
+{
+  "locations": [
+    {
+    "id": 1,
+    "title": "Holland Park Cafe",
+    "category": "Food",
+    "img": "img_ph.jpg",
+    "alt": "Placeholder image",  
+    "latlng": {
+      "lat": 51.502042,
+      "lng": -0.203067
+    },
+    "info": "Some text"
+    },
+    ... 
+  ]
+}
+```
 
 
 ## Location info
