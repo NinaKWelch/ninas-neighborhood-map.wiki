@@ -216,7 +216,7 @@ The coordinates for specific location can be found [here](https://google-develop
 ![](http://res.cloudinary.com/ninaw/image/upload/v1533677418/neighborhood_map4_sqg46q.png)
 ***
 
-That's it. Quick and easy!
+That's it. Let's see how it looks.
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533674648/neighborhood_map_2_r9doda.png)
@@ -225,15 +225,12 @@ That's it. Quick and easy!
 
 ## 3. Adding Map Markers
 
-Let's test markers by adding one for Holland Park to the map.
+Let's test markers by adding a clickable marker for Holland Park with some popup info.
 
 ```
 function initMap() {
   // The coordinates for Holland Park
-  var hollandPark = {
-    lat: 51.501757,
-    lng: -0.203186
-  };
+  var hollandPark = {lat: 51.501757, lng: -0.203186};
 
   // The map, centered at Holland Park
   var map = new google.maps.Map(document.getElementById('map'), {
@@ -259,11 +256,17 @@ function initMap() {
   });
 }
 ```
-
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1533675679/neighborhood_map_3_lrkfir.png)
 ***
 
+That works. We need markers for all locations, so let's create an array for them.
+
+## Location info
+
+* [Holland Park Cafe](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#place_id%3DChIJh6WuBu8PdkgRiHHnTQF9sA0)
+* []()
+* []()
 
 ## Resources
 
