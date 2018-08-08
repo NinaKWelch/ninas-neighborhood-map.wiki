@@ -265,11 +265,15 @@ That works. We need markers for all locations, so let's create an array for them
 ## Location info
 
 * [Holland Park Cafe](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#place_id%3DChIJh6WuBu8PdkgRiHHnTQF9sA0)
-* []()
-* []()
-* []()
-* []()
-* []()
+* [Holland Park Playground](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#place_id%3DChIJhTlW0ugPdkgRf66rhItdrIk)
+* [Kyoto Garden](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#place_id%3DChIJj-aPR-8PdkgR3Q6dwHqMD5w)
+* [Lord Holland's Pond](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DLord%2520Holland%2527s%2520Pond)
+* [Leighton House Museum](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DLeighton%2520House%2520Museum)
+* [The Belvedere](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DThe%2520Belvedere%252C%2520holland%2520park%252C%2520london)
+* [The Design Museum](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DThe%2520Design%2520Museum%252C%2520holland%2520park%252C%2520london)
+* [The Orangery](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DThe%2520Orangery%252C%2520holland%2520park%252C%2520london)
+* [Tortoises with Triangle](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DTortoises%2520with%2520Triangle%2520holland%2520park%252C%2520london)
+* [Opera Holland Park](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DOpera%2520Holland%2520Park%252C%2520holland%2520park%252C%2520london)
 
 ## Resources
 
