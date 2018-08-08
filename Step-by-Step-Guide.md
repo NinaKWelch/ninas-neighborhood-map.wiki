@@ -267,6 +267,9 @@ That works. We need markers for all locations, so let's create an array for them
 * [Holland Park Cafe](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#place_id%3DChIJh6WuBu8PdkgRiHHnTQF9sA0)
 * []()
 * []()
+* []()
+* []()
+* []()
 
 ## Resources
 
