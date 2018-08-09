@@ -416,7 +416,26 @@ We have a basic layout for the app, but nothing apart form the markers are worki
 
 4. Open the `holland-park` folder and remove `App.css` and 
 
-This creates a `holland-park` folder in the root directory. This way we can keep the current files for the time being. 
+This creates a `holland-park` folder in the root directory. This way we can keep the current files for the time being.
+
+You can delete `App.css` and `flavicon.ico`, and then clean up `index.css`.
+
+For starters, your `App.js` should look something like this:
+
+```
+import React, { Component } from 'react';
+
+class App extends Component {
+    render() {
+	return (
+	    <div className="App">
+	    </div>
+        );
+    }
+}
+
+export default App;
+```
 
 ## 5. Creating Components
 
@@ -434,8 +453,15 @@ In terms of parent and child components, we could think of this kind of structur
 
 
 
+NOTE: Check out stateless components in the end to see if some of the components can be stateless
+State Management (lesson 3 part 3)
+
+
+
 
 ***
+
+
 OLD
 
 ## 6. Loading Google Map React
@@ -567,3 +593,5 @@ Let's create a new `locations.json` file for `locations` object with some basic 
 ## Links
 
 * [How to Write a Google Maps React Component](https://www.fullstackreact.com/articles/how-to-write-a-google-maps-react-component/)
+* [Facebook Create React Tutorial](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md)
+* [Functional Components vs. Stateless ](https://tylermcginnis.com/functional-components-vs-stateless-functional-components-vs-stateless-components/)
