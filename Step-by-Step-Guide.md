@@ -413,6 +413,8 @@ We have a basic layout for the app, but nothing apart form the markers are worki
 2. Run `cd holland-park` from the document root folder and then `npm start` so start the server.
 
 3. Install dependencies (optional)
+* For [PropTypes](https://www.npmjs.com/package/prop-types), run `npm install --save prop-types`
+* For [Escape String RegExp](https://www.npmjs.com/package/escape-string-regexp) and [Sort By](https://www.npmjs.com/package/sort-by), run `npm install --save escape-string-regexp sort-by`
 
 4. Open the `holland-park` folder and remove `App.css` and 
 
@@ -447,7 +449,6 @@ In terms of parent and child components, we could think of this kind of structur
     - MapContainer.js
         - Map.js
     - MapFilter.js
-    - PlacesList.js
         - Places.js
 ```
 
@@ -595,3 +596,4 @@ Let's create a new `locations.json` file for `locations` object with some basic 
 * [How to Write a Google Maps React Component](https://www.fullstackreact.com/articles/how-to-write-a-google-maps-react-component/)
 * [Facebook Create React Tutorial](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md)
 * [Functional Components vs. Stateless ](https://tylermcginnis.com/functional-components-vs-stateless-functional-components-vs-stateless-components/)
+* [PropTypes](https://reactjs.org/docs/typechecking-with-proptypes.html)
