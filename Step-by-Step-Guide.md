@@ -408,116 +408,95 @@ There are also [API Libraries](https://developers.google.com/maps/documentation/
 
 We have a basic layout for the app, but nothing apart form the markers are working. This is a good time to [set up a React project](https://reactjs.org/docs/create-a-new-react-app.html).
 
-Go to the project root directory on command line terminal and run `npx create-react-app my-app`.
+1. Go to the project root directory on command line terminal and run `npx create-react-app my-app`. 
 
-This creates a `my-app` folder in the root directory. This way we can keep the current files for the time being.
+2. Run `cd my-app` from the document root folder and then `npm start` so start the server.
 
-Run `cd my-app` from the document root folder and then `npm start` so start the server.
+3. Optional: Install dependencies
 
-I also installed few other dependencies, in case they will be needed later.
+This creates a `my-app` folder in the root directory. This way we can keep the current files for the time being. 
 
-```
-{
-  ...
-  "dependencies": {
-    ...
-    "ajv-keywords": "^3.2.0",
-    "escape-string-regexp": "^1.0.5",
-    "form-serialize": "^0.7.2",
-    "prop-types": "^15.6.2",
-    "sort-by": "^1.2.0"
-  },
-  ...
-}
-```
 
-Now, let's recreate the layout we used in the prototype `index.html` in `App.js`.
+## 5. Loading Google Map React
+
+I will be using [Google Maps React](https://github.com/google-map-react/google-map-react) dependency for the maps.
+To install, go to the `my-apps` folder and run `npm install --save google-maps-react`.
+
+Once Google Map React has been installed, create a `MapContainer.js` component where we can load the map. 
 
 ```
 import React, { Component } from 'react';
-import './App.css';
+import {Map, InfoWindow, Marker, GoogleApiWrapper} from 'google-maps-react';
+
+export class MapContainer extends Component {
+  render() {
+    return (
+      <div className="map-container">
+        <div id="map">
+          <Map google={this.props.google}
+               style={style}
+               initialCenter={{
+                lat: 51.501757,
+                lng: -0.203186
+              }}
+               zoom={15}
+           >
+
+            <Marker onClick={this.onMarkerClick} 
+              name={'Holland Park'} />
+
+            <InfoWindow onClose={this.onInfoWindowClose}>
+              <div><h1>Holland Park</h1></div>
+            </InfoWindow>
+          </Map>
+        </div>
+      </div>
+    );
+  }
+}
+
+export default GoogleApiWrapper({
+  apiKey: ('api key goes here')
+})(MapContainer)
+```
+
+Then we import the component to `App.js`
+
+```
+import MapContainer from './MapContainer';
 
 class App extends Component {
   render() {
     return (
-      <div className="App">
-        <div class="main-nav">
-         <a href="index.html"><h1>Holland Park</h1></a>
+        <div className="map-container">
+          <MapContainer/>
         </div>
-
-        <div class="map-container">
-          <div id="map"></div>
-        </div>
-
-        <div class="filter-options">
-          <select>
-            ...
-          </select>
-        </div>
-
-        <div class="main-container">
-          <div>
-            <ul id="places-list">
-              ...
-            </ul>
-          </div>
-        </div>
-
-        <footer>Copyright. All rights reserved.</footer>
-
-      </div>
     );
   }
 }
 ```
 
-For styles, we need to copy the CSS to `index.css`.
+## 6. Adding Map Markers
 
-## 5. Loading Google Map React
-
-I will be using [Google Map React](https://github.com/google-map-react/google-map-react) dependency for the maps.
-To install, go to the `my-apps` folder and run `npm install --save google-map-react`.
-
-
+To add markers, let's first move the `location` array into the `MapContainer` component and then create states for the query, markers and infoWindow. 
 
 ```
-{
-  ...
-  "dependencies": {
-    "ajv-keywords": "^3.2.0",
-    "escape-string-regexp": "^1.0.5",
-    "form-serialize": "^0.7.2",
-    "google-map-react": "^1.0.6",
-    "prop-types": "^15.6.2",
-    "react": "^16.4.2",
-    "react-dom": "^16.4.2",
-    "react-scripts": "1.1.4",
-    "sort-by": "^1.2.0"
-  },
+export class MapContainer extends Component {
+  state = {
+    query: '',
+    markers: [],
+    infoWindow: new this.props.google.maps.InfoWindow,
+    locations: [...the array goes here...]
+  }
   ...
 }
 ```
 
-Once Google Map React has been installed. We can load the map to the app. 
-
-
-
-Let's create a `ParkMap.js` component for the map inside the `scr` folder and add this code.
-
-```
-
-```
 
 
 
 
 
-
-
-
-
-
-*** OLD
 ## 4. Filtering Locations
 
 Next, we need to filter the locations based on the five categories.
@@ -563,3 +542,7 @@ Let's create a new `locations.json` file for `locations` object with some basic 
 
 * [Holland Park Info](https://www.rbkc.gov.uk/leisure-and-culture/parks/holland-park)
 * [style idea](http://toworkorplay.com/play/social-life/live-london/londons-best-picnic-spots/)
+
+## Links
+
+* [How to Write a Google Maps React Component](https://www.fullstackreact.com/articles/how-to-write-a-google-maps-react-component/)
