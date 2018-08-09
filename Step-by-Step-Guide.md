@@ -400,24 +400,45 @@ function initMap() {
 
 For now, this is enough, but later on we can integrate a street view and images (lesson 7:12).
 
-The [Google Street View Image API](https://developers.google.com/maps/documentation/maps-static/intro) lets you embed a static (non-interactive) Street View panorama or thumbnail into your web page, without the use of JavaScript.Link could look something like [this](http://maps.googleapis.com/maps/api/streetview?location=41.40404,2.17513&size=500x500&heading=220&fov=70&pitch=40). 
+The [Google Street View Image API](https://developers.google.com/maps/documentation/maps-static/intro) lets you embed a static (non-interactive) Street View panorama or thumbnail into your web page, without the use of JavaScript. 
 
 There are also [API Libraries](https://developers.google.com/maps/documentation/javascript/libraries) to check out.
 
 ## 4. Creating React Project
 
-We have a basic layout for the app, but nothing apart form the markers are working. This is a good time to [set up a React project](https://reactjs.org/docs/create-a-new-react-app.html).
+We have a basic layout for the app, but nothing apart form the markers are working. This is a good time to set up a React project with Facebook's [Create React App](https://github.com/facebook/create-react-app). If you haven't used it before, run `npm install -g create-react-app` to install it globally, then:
 
-1. Go to the project root directory on command line terminal and run `npx create-react-app my-app`. 
+1. Go to the project root directory on command line terminal and run `create-react-app holland-park`. 
 
-2. Run `cd my-app` from the document root folder and then `npm start` so start the server.
+2. Run `cd holland-park` from the document root folder and then `npm start` so start the server.
 
-3. Optional: Install dependencies
+3. Install dependencies (optional)
 
-This creates a `my-app` folder in the root directory. This way we can keep the current files for the time being. 
+4. Open the `holland-park` folder and remove `App.css` and 
+
+This creates a `holland-park` folder in the root directory. This way we can keep the current files for the time being. 
+
+## 5. Creating Components
+
+To start with, let's create all the components we think we'll need for this project (there may be more later on).
+In terms of parent and child components, we could think of this kind of structure:
+
+```
+- App.js
+    - MapContainer.js
+        - Map.js
+    - MapFilter.js
+    - PlacesList.js
+        - Places.js
+```
 
 
-## 5. Loading Google Map React
+
+
+***
+OLD
+
+## 6. Loading Google Map React
 
 I will be using [Google Maps React](https://github.com/google-map-react/google-map-react) dependency for the maps.
 To install, go to the `my-apps` folder and run `npm install --save google-maps-react`.
