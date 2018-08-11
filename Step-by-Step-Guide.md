@@ -819,7 +819,9 @@ State Management (lesson 3 part 3)
 * [Tortoises with Triangle](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DTortoises%2520with%2520Triangle%2520holland%2520park%252C%2520london)
 * [Opera Holland Park](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DOpera%2520Holland%2520Park%252C%2520holland%2520park%252C%2520london)
 
-## React 
+## React
+
+* [PropTypes](https://reactjs.org/docs/typechecking-with-proptypes.html)
 * [Escape String RegExp](https://www.npmjs.com/package/escape-string-regexp)
 * [Sort By](https://www.npmjs.com/package/sort-by)
 
@@ -833,4 +835,4 @@ State Management (lesson 3 part 3)
 * [How to Write a Google Maps React Component](https://www.fullstackreact.com/articles/how-to-write-a-google-maps-react-component/)
 * [Facebook Create React Tutorial](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md)
 * [Functional Components vs. Stateless ](https://tylermcginnis.com/functional-components-vs-stateless-functional-components-vs-stateless-components/)
-* [PropTypes](https://reactjs.org/docs/typechecking-with-proptypes.html)
+* [Fetching API Data with React.JS](https://blog.hellojs.org/fetching-api-data-with-react-js-460fe8bbf8f2)
