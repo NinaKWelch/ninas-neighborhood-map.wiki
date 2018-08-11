@@ -416,11 +416,11 @@ We have a basic layout for the app, but nothing apart form the markers are worki
 * For [PropTypes](https://www.npmjs.com/package/prop-types), run `npm install --save prop-types`
 * For [Escape String RegExp](https://www.npmjs.com/package/escape-string-regexp) and [Sort By](https://www.npmjs.com/package/sort-by), run `npm install --save escape-string-regexp sort-by`
 
-4. Open the `holland-park` folder and remove `App.css` and 
+4. Open the `holland-park` folder and remove `App.css` and `flavicon.ico` altogether.
 
 This creates a `holland-park` folder in the root directory. This way we can keep the current files for the time being.
 
-You can delete `App.css` and `flavicon.ico`, and then clean up `index.css`.
+You can delete `App.css` .
 
 For starters, your `App.js` should look something like this:
 
@@ -452,11 +452,117 @@ In terms of parent and child components, we could think of this kind of structur
         - Places.js
 ```
 
-
-
 NOTE: Check out stateless components in the end to see if some of the components can be stateless
 State Management (lesson 3 part 3)
 
+Once the components have been created, we can start by: 
+
+1. adding `locations` array to `App.js` `state` method. (I've changed the array name to `places` and given it 34 properties: `name`, `id`, `category` and `location`.)
+2. Linking the two child components to `App.js`
+3. Creating the basic layout for the one page app
+
+```
+import React, { Component } from 'react';
+import MapContainer from './MapContainer'
+import MapFilter from './MapFilter'
+
+class App extends Component {
+  state = {
+    places: [
+      {name: 'Holland Park Cafe', id:'1', category: 'food', location: {lat: 51.502042, lng: -0.203067}},
+      {name: 'Holland Park Playground', id:'2', category: 'fun', location: {lat: 51.502208, lng: -0.205809}},
+      {name: 'Kyoto Garden', id:'3', category: 'garden', location: {lat: 51.502992, lng: -0.20469}},
+      {name: 'Lord Holland\'s Pond', id:'4', category: 'garden', location: {lat: 51.503225, lng: -0.203667}},
+      {name: 'Leighton House Museum', id:'5', category: 'museum', location: {lat: 51.49869, lng: -0.203021}},
+      {name: 'The Belvedere', id:'6', category: 'food', location: {lat: 51.501819, lng: -0.204205}},
+      {name: 'The Design Museum', id:'7', category: 'museum', location: {lat: 51.499897, lng: -0.200244}},
+      {name: 'The Orangery', id:'8', category: 'music', location: {lat: 51.501679, lng: -0.204083}},
+      {name: 'Tortoises with Triangle', id:'9', category: 'fun', location: {lat: 51.503729, lng: -0.207339}},
+      {name: 'Opera Holland Park', id:'10', category: 'music', location: {lat: 51.502433, lng: -0.202219}}
+    ]
+  }
+
+  render() {
+    return (
+      <div className="App">
+	<header>
+	  <h1 className="app-name">Holland Park</h1>
+	</header>
+
+	<section>
+	  <MapContainer/>
+	</section>
+
+	<main>
+	  <MapFilter/>
+	</main>
+
+	<footer>
+	  <p>All Rights Reserved.</p>
+	</footer>
+      </div>
+    );
+  }
+}
+
+export default App;
+```
+
+Next, let's work on the `MapFilter` component.
+
+1. Import `Place` child component 
+2. Create basic layout for select options and unordered list for the places
+
+```
+import React, { Component } from 'react';
+import Place from './Place'
+
+class MapFilter extends Component {
+  render() {
+    return (
+      <div>
+	<div className="category-filter">
+	  <select className="category-selection">
+	    <option value="all">All</option>
+	    <option value="food">Food</option>
+	    <option value="fun">Fun</option>
+            <option value="garden">Garden</option>
+	    <option value="museum">Museum</option>
+	    <option value="music">Music</option>
+	  </select>
+	</div>
+
+	<div className="places-list">
+	  <ul>
+	  </ul>
+	</div>
+      </div>
+    );
+  }
+}
+
+export default MapFilter;
+```
+
+Let's also create the `Place` component.
+
+```
+import React, { Component } from 'react';
+
+class Place extends React.Component {
+  render() {
+    return (
+      <li className="places-list-item">
+	<h3 className="place-name">{place.name + ', '}
+	  <span className="place-category">{place.category}</span>
+	</h3>
+      </li>
+    );
+  }
+}
+
+export default Place;
+```
 
 
 
