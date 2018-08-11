@@ -716,7 +716,7 @@ class MapFilter extends Component {
 
 I want to use [Foursquare API](https://developer.foursquare.com/docs/api/venues/details) to get information about the places I have chosen. 
 
-To do so, you must be registered as a developer and get a clientID and clientSecret codes.
+To do so, you must be registered as a developer and get a **clientID** and **clientSecret** codes.
 
 Foursquare has [libraries](https://developer.foursquare.com/docs/api/libraries) for different platforms and there is one for [React](https://github.com/foursquare/react-foursquare). I'll be using this library to fetch the information.
 
@@ -724,10 +724,10 @@ To install the library, run `npm install --save react-foursquare`
 
 Then, let's test it by adding some code to `App.js`
 
-1. Add variable for foursquare
+1. Add variable for `foursquare`
 2. Add the coordinates and a query for Holland Park - we want to fetch everything close to these coordinates with a search term 'Holland Park'
 3. Add a new `items` array for the search results
-4. Add a lifecycle event `componentDidMount()` with promise that sets the state for the new array
+4. Add a lifecycle event `componentDidMount()` with a promise that sets the state for the new array
 5. Render the array on the page
 
 ```
@@ -767,6 +767,13 @@ class App extends Component {
   }
 }
 ```
+This worked and we have a list of all the items showing, what a relief!
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534022134/neighborhood_map_6_culapd.png)
+***
+
+Now, what we want to fetch from the API is the name and 
 
 ## 8.
 ## 9.
@@ -891,3 +898,4 @@ To install run `npm install --save module-name`
 * [Facebook Create React Tutorial](https://github.com/facebook/create-react-app/blob/master/packages/react-scripts/template/README.md)
 * [Functional Components vs. Stateless ](https://tylermcginnis.com/functional-components-vs-stateless-functional-components-vs-stateless-components/)
 * [Fetching API Data with React.JS](https://blog.hellojs.org/fetching-api-data-with-react-js-460fe8bbf8f2)
+* [How to fetch data in React](https://www.robinwieruch.de/react-fetching-data/)
