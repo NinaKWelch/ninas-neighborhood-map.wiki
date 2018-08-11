@@ -414,13 +414,11 @@ We have a basic layout for the app, but nothing apart form the markers are worki
 
 3. Install dependencies (optional)
 * For [PropTypes](https://www.npmjs.com/package/prop-types), run `npm install --save prop-types`
-* For [Escape String RegExp](https://www.npmjs.com/package/escape-string-regexp) and [Sort By](https://www.npmjs.com/package/sort-by), run `npm install --save escape-string-regexp sort-by`
+
 
 4. Open the `holland-park` folder and remove `App.css` and `flavicon.ico` altogether.
 
 This creates a `holland-park` folder in the root directory. This way we can keep the current files for the time being.
-
-You can delete `App.css` .
 
 For starters, your `App.js` should look something like this:
 
@@ -452,12 +450,9 @@ In terms of parent and child components, we could think of this kind of structur
         - Places.js
 ```
 
-NOTE: Check out stateless components in the end to see if some of the components can be stateless
-State Management (lesson 3 part 3)
-
 Once the components have been created, we can start by: 
 
-1. adding `locations` array to `App.js` `state` method. (I've changed the array name to `places` and given it 34 properties: `name`, `id`, `category` and `location`.)
+1. adding the locations array to `App.js` `state` method. (I've changed the array name to `places` and given it 34 properties: `name`, `id`, `category` and `location`.)
 2. Linking the two child components to `App.js`
 3. Creating the basic layout for the one page app
 
@@ -544,7 +539,7 @@ class MapFilter extends Component {
 export default MapFilter;
 ```
 
-Let's also create the `Place` component.
+And then the `Place` component.
 
 ```
 import React, { Component } from 'react';
@@ -564,8 +559,166 @@ class Place extends React.Component {
 export default Place;
 ```
 
+We can leave the `MapContainer` and `Map` components for later.
+
+## 6. Filtering places
+
+Now that we're set up we can start working on the filter function.
+
+In `App.js` we need to link the `places` array to the `MapFilter` component.
+
+```
+...
+render() {
+  const { places } = this.state
+
+ return (
+    ...
+    <main>
+      <MapFilter places={places}/>
+    </main>
+    ...
+  )
+}
+```
+
+Then in `MapFilter` we need to pass the information along to `Place` component while mapping the array. Each list item needs an `id`.
+
+```
+render() {
+  const { places } = this.props
+
+  return (
+    <div className="places-list">
+      <ul>
+	{places.map(place => (<Place place={place} key={place.id}/>))}
+      </ul>
+    </div>  
+  )
+}
+```
+
+Now we can move to the `Place` component and add `place` as a property to it.
+
+```
+render() {
+  const { place } = this.props
+  ...
+}
+```
+
+Now we have a list of the places showing. Let's add some styling to make it look better. 
 
 
+```
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+body {
+  font-family: sans-serif;
+  font-size: 16px;
+}
+ul {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+.category-filter {
+	background: #999;
+	padding: 20px;
+}
+.category-selection {
+	font-size: 1em;
+	border: 1px solid #ccc;
+	height: 35px;
+	min-width: 100%;
+}
+.places-list {
+	padding: 1em;
+	background: #f1f1f1;
+}
+.places-list-item {
+	margin-bottom: 0.5em;
+	background: #fff;
+	padding: 0.3em;
+}
+.place-category {
+	font-weight: normal;
+}
+```
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534000016/neighborhood_map_5_lwynbr.png)
+***
+
+Looks better, but it also needs to filter places based on our selection!
+
+Let's go back to `MapFilter` and make this happen.
+
+1. Add a `category` property to the `state` method.
+2. Add `category` as the value for `select` element
+3. Add an `onChange` method for `select` element that will listen for changes in the selection and then calls upon `changeCategory` function 
+4. Add a `changeCategory` function that will set the state of the category to the currently selected category
+5. Create a new variable called `showingPlaces`
+6. Write an `if` statement that will filter list items based on their category. If all is selected, then all places are shown
+7. Map a new array based on the filtered list.
+
+```
+class MapFilter extends Component {
+  state = {
+    category: 'all'
+  }
+
+  //set option to selected category
+  changeCategory = (category) => {
+    this.setState({ category: category })
+  }
+
+  render() {
+    let showingPlaces
+
+    if (this.state.category && this.state.category !== 'all') {
+      showingPlaces = this.props.places.filter(p => p.category === this.state.category)
+    } else {
+      showingPlaces = this.props.places
+    }
+
+    const { category } = this.state
+
+    return (
+      <div>
+	<div className="category-filter">
+	  <select
+	    className="category-selection"
+	    value={category}
+	    onChange={(event) => (this.changeCategory(event.target.value))}>
+	    <option value="all">All</option>
+	    <option value="food">Food</option>
+	    <option value="fun">Fun</option>
+	    <option value="garden">Garden</option>
+	    <option value="museum">Museum</option>
+	    <option value="music">Music</option>
+	  </select>
+	</div>
+
+        <div className="places-list">
+	 <ul>
+          {showingPlaces.map(place => (<Place place={place} key={place.id}/>))}
+	 </ul>
+	</div>
+      </div>
+    );
+  }
+}
+```
+
+
+
+## 7.
+## 8.
+## 9.
+## 10.
 ***
 
 
@@ -646,37 +799,12 @@ export class MapContainer extends Component {
 }
 ```
 
+***
 
+## TODO
 
-
-
-
-## 4. Filtering Locations
-
-Next, we need to filter the locations based on the five categories.
-
-Let's create a new `locations.json` file for `locations` object with some basic info.
-
-```
-{
-  "locations": [
-    {
-    "id": 1,
-    "title": "Holland Park Cafe",
-    "category": "Food",
-    "img": "img_ph.jpg",
-    "alt": "Placeholder image",  
-    "latlng": {
-      "lat": 51.502042,
-      "lng": -0.203067
-    },
-    "info": "Some text"
-    },
-    ... 
-  ]
-}
-```
-
+* Check out stateless components in the end to see if some of the components can be stateless
+State Management (lesson 3 part 3)
 
 ## Location info
 
@@ -691,6 +819,9 @@ Let's create a new `locations.json` file for `locations` object with some basic 
 * [Tortoises with Triangle](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DTortoises%2520with%2520Triangle%2520holland%2520park%252C%2520london)
 * [Opera Holland Park](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DOpera%2520Holland%2520Park%252C%2520holland%2520park%252C%2520london)
 
+## React 
+* [Escape String RegExp](https://www.npmjs.com/package/escape-string-regexp)
+* [Sort By](https://www.npmjs.com/package/sort-by)
 
 ## Resources
 
