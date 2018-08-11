@@ -413,8 +413,7 @@ We have a basic layout for the app, but nothing apart form the markers are worki
 2. Run `cd holland-park` from the document root folder and then `npm start` so start the server.
 
 3. Install dependencies (optional)
-* For [PropTypes](https://www.npmjs.com/package/prop-types), run `npm install --save prop-types`
-
+* run `npm install react-scripts`
 
 4. Open the `holland-park` folder and remove `App.css` and `flavicon.ico` altogether.
 
@@ -819,11 +818,14 @@ State Management (lesson 3 part 3)
 * [Tortoises with Triangle](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DTortoises%2520with%2520Triangle%2520holland%2520park%252C%2520london)
 * [Opera Holland Park](https://google-developers.appspot.com/maps/documentation/utils/geocoder/#q%3DOpera%2520Holland%2520Park%252C%2520holland%2520park%252C%2520london)
 
-## React
+## React Modules
+
+To install run `npm install --save module-name`
 
 * [PropTypes](https://reactjs.org/docs/typechecking-with-proptypes.html)
 * [Escape String RegExp](https://www.npmjs.com/package/escape-string-regexp)
 * [Sort By](https://www.npmjs.com/package/sort-by)
+
 
 ## Resources
 
