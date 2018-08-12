@@ -773,7 +773,9 @@ This worked and we have a list of all the items showing, what a relief!
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534022134/neighborhood_map_6_culapd.png)
 ***
 
-To build the places list using the FourSquare API, let's keep what we have built before and add couple more components: `MapFilterFS.js` and `PlaceFS.js`. We'll use `items` as the places array coming form FourSquare.
+To build the places list using the FourSquare API, let's keep what we have built before and add couple more components instead: `MapFilterFS.js` and `PlaceFS.js`.
+
+We'll use `items` as the places array form FourSquare.
 
 First, let's import `MapFilterFS.js` to `App.js`.
 
@@ -796,7 +798,7 @@ class App extends Component {
 }
 ```
 
-Then, let's build `MapFilterFS.js`
+Then, let's build the `MapFilterFS.js` component.
 
 ```
 import React, { Component } from 'react';
@@ -815,11 +817,12 @@ class MapFilterFS extends React.Component {
     );
   }
 }
+export default MapFilterFS;
 ```
 
-The information we want to fetch form the API is the **place name**, **category** and **category icon**. Let's add these to `PlaceFS.js`.
+Lastly, let's build `PlaceFS.js` component.
 
-Guidance how to get details of the venues can be found [here](https://developer.foursquare.com/docs/api/venues/details).
+The information we want to fetch form the API are **place name**, **category** and **category icon**. Guidance how to get details of the venues can be found [here](https://developer.foursquare.com/docs/api/venues/details).
 
 ```
 import React, { Component } from 'react';
@@ -849,7 +852,7 @@ class PlaceFS extends React.Component {
 export default PlaceFS;
 ```
 
-To see the icon, we need to add a background color in `index.css`. We also want to see the icon on one side and the text on the other, so flex box will work well here.
+To see the icon, we need to add a background color as the icons are white. We also want to see the icon on one side and the text on the other, so flex box will work well here. Let's add some CSS to `index.css`.
 
 ```
 .flex-container {
