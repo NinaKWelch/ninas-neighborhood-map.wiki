@@ -725,7 +725,7 @@ To install the library, run `npm install --save react-foursquare`
 Then, let's test it by adding some code to `App.js`
 
 1. Add variable for `foursquare`
-2. Add the coordinates and a query for Holland Park - we want to fetch everything close to these coordinates with a search term 'Holland Park'
+2. Add the coordinates for Holland Park and a radius - we want to fetch everything within this radius
 3. Add a new `items` array for the search results
 4. Add a lifecycle event `componentDidMount()` with a promise that sets the state for the new array
 5. Render the array on the page
@@ -738,7 +738,7 @@ const foursquare = require('react-foursquare')({
 
 const params = {
   "ll": "51.501757, -0.203186",
-  "query": 'Holland Park'
+  "radius": 350
 };
 
 class App extends Component {
@@ -773,7 +773,109 @@ This worked and we have a list of all the items showing, what a relief!
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534022134/neighborhood_map_6_culapd.png)
 ***
 
-Now, what we want to fetch from the API is the name and 
+To build the places list using the FourSquare API, let's keep what we have built before and add couple more components: `MapFilterFS.js` and `PlaceFS.js`. We'll use `items` as the places array coming form FourSquare.
+
+First, let's import `MapFilterFS.js` to `App.js`.
+
+```
+...
+import MapFilterFS from './MapFilterFS';
+
+class App extends Component {
+  ...
+  render() {
+    ...
+    return (
+       ...
+       <div>
+	 <MapFilterFS items={items} updatePlaces={this.updatePlaces}/>
+       </div>
+       ...
+    )
+  }
+}
+```
+
+Then, let's build `MapFilterFS.js`
+
+```
+import React, { Component } from 'react';
+import PlaceFS from './PlaceFS';
+
+class MapFilterFS extends React.Component {
+  render() {
+    const { items } = this.props
+
+    return (
+      <div className="places-list">
+	<ul>
+	  {items.map(item => (<PlaceFS item={item} key={item.id}/>))}
+	</ul>
+      </div>
+    );
+  }
+}
+```
+
+The information we want to fetch form the API is the **place name**, **category** and **category icon**. Let's add these to `PlaceFS.js`.
+
+Guidance how to get details of the venues can be found [here](https://developer.foursquare.com/docs/api/venues/details).
+
+```
+import React, { Component } from 'react';
+
+class PlaceFS extends React.Component {
+  render() {
+    const { item } = this.props
+    
+    const style = {
+      backgroundImage: `url(${item.categories[0].icon.prefix + '44' +  item.categories[0].icon.suffix})`,
+	height: 44,
+	width: 44
+      }
+
+    return (
+      <li className="places-list-item flex-container">
+	<div className="places-list-img" style={style}></div>
+	<div className="places-list-info">
+	  <h3 className="place-name">{item.name}</h3>
+	  <p className="place-category">{item.categories[0].name}</p>
+	</div>
+      </li>
+    );
+  }
+}
+
+export default PlaceFS;
+```
+
+To see the icon, we need to add a background color in `index.css`. We also want to see the icon on one side and the text on the other, so flex box will work well here.
+
+```
+.flex-container {
+    display: flex;
+    flex-wrap: wrap;
+}
+.places-list-img {
+    background: #ccc;
+}
+.places-list-info {
+    margin-left: 1em;
+}
+.place-name {
+    font-size: 1em;
+    padding: 0.3em 0;
+}
+.place-category {
+    font-size: 0.85em;
+}
+```
+
+Now we can see a pretty nice list of places.
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534109061/neighborhood_map_7_ncorzq.png)
+***
 
 ## 8.
 ## 9.
