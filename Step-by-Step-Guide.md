@@ -786,7 +786,8 @@ import MapFilterFS from './MapFilterFS';
 class App extends Component {
   ...
   render() {
-    ...
+    const { places, items } = this.state
+    
     return (
        ...
        <div>
@@ -880,7 +881,115 @@ Now we can see a pretty nice list of places.
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534109061/neighborhood_map_7_ncorzq.png)
 ***
 
-## 8.
+## 8. Filtering places with FourSquare API 
+
+Now we need to filter these place as we did with the `places` array. FourSquare API allows you to [filter places by different categories](https://developer.foursquare.com/docs/api/venues/categories). I have chosen 5 categories and named them art, food, garden, museum & sport. Each category has a `categoryId` that we can use for filtering.
+
+Because the information is coming form the API, we need an update method to process changes in category. In order to do this we have to add an update function to `App.js` and change things around a bit.
+
+1. Create a new `updatePlaces()` function with `category` as an argument
+2. Move everything from `componentDidMount()` into the new function and call it form there
+3. Move `params` object inside `updatePlaces()` function and add `categoryId` property with `category` as it's value
+4. Pass the function to `MapFilterFS`
+
+```
+componentDidMount() {
+  this.updatePlaces();
+}
+
+updatePlaces = (category) => {
+  let params = {
+    "ll": "51.501757,-0.203186",
+    "radius": 350,
+    "categoryId": category
+  };
+
+  foursquare.venues.getVenues(params)
+    .then(res => {
+      this.setState({ items: res.response.venues });
+  });
+}
+
+render() {
+  ...
+  return (
+    ...
+    <div>
+      <MapFilterFS items={items} updatePlaces={this.updatePlaces}/>
+    </div>
+    ...
+  )
+}
+```
+
+Then, open  `MapFilterFS` and add the filter
+
+1. Add a `state` object with `category` property with value of an empty string
+2. Create variables for `categoryId`'s (has to be a string with no spaces between)
+3. Create a filter
+4. Add `value` property and `onChange` method to `select` element
+5. Use variables as the `value` property for `option` elements
+6. Add `changeCategory()` function
+7. Pass the current category value to `updatePlaces()` function
+
+```
+class MapFilterFS extends React.Component {
+  state = {
+    category: ''
+  }
+
+  //set category state to currently selected category
+  changeCategory = (category) => {
+    this.setState({ category: category })
+    this.props.updatePlaces(category)
+  }
+
+  render() {
+
+  //Categories
+  const all = "4bf58dd8d48988d1f2931735,4d4b7105d754a06374d81259,4f4528bc4b90abdf24c9de85,4bf58dd8d48988d15a941735,4bf58dd8d48988d181941735";
+  const art = "4bf58dd8d48988d1f2931735";
+  const sport = "4f4528bc4b90abdf24c9de85";
+  const garden = "4bf58dd8d48988d15a941735";
+  const museum = "4bf58dd8d48988d181941735";
+  const food = "4d4b7105d754a06374d81259";
+
+  const { category } = this.state
+  const { items } = this.props
+
+    return (
+      <div>
+	<div className="category-filter">
+	  <select className="category-selection"
+	    value={category}
+	    onChange={(event) => (
+	    this.changeCategory(event.target.value)
+	  )}>
+	    <option value={all}>All</option>
+	    <option value={art}>Art Venues</option>
+	    <option value={food}>Cafes & Restaurants</option>
+	    <option value={garden}>Gardens</option>
+	    <option value={museum}>Museums</option>
+	    <option value={sport}>Sports</option>
+	  </select>
+	</div>
+	...
+      </div>
+    );
+  }
+}
+```
+
+Now we get to select places based on categoryId.
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534112967/neighborhood_map_8_usz2hd.png)
+***
+
+
+
+
+
 ## 9.
 ## 10.
 ***
