@@ -1070,7 +1070,7 @@ class MapContainer extends React.Component {
 }
 ```
 
-Then we need a function to handle the click and set the state.
+Then we need a function to handle the click on the marker and set the state.
 
 ```
 onMarkerClick = (props, marker, e) => {
@@ -1108,11 +1108,92 @@ Lastly, let's add the `Marker` and `InfoWindow` components as children to the `M
 </Map>
 ```
 
-Here we have it. There is a marker and a popup when we click it.
+Here we have it. There is a marker and a popup when we click it!
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534184085/neighborhood_map_10_zflhah.png)
 ***
+
+If only it was that simple! 
+
+Next, let's try to fetch this information from the places array, before using the info from FourSquare.
+
+First, we need to add the array to `MapContainer` in `App.js`.
+
+```
+<section>
+  <MapContainer places={places} />
+</section>
+```
+
+Now that it is available to use, we need to map places in `MapContainer` so that each place has it's own marker and popup window. Each component must be mapped separately and each place needs to have an unique key. 
+
+To make the pop up window close when the `x` is clicked we need to add `onMapClick` method to the `Map` component and `onInfoWindowClose` to `InfoWindow` component and the functions.
+
+```
+class MapContainer extends React.Component {
+  ...
+  onMapClick = () => {
+    if (this.state.showingInfoWindow) {
+      this.setState({ 
+        showingInfoWindow: false,
+	activeMarker: null
+      });
+    }
+  }
+
+  onInfoWindowClose = () => {
+    this.setState({
+      showingInfoWindow: false,
+      activeMarker: null
+    })
+  }
+
+render() {
+  ...
+  const { places } = this.props
+  
+  return (
+    <div className="map-container">
+      <div id="map">
+	<Map google={this.props.google}
+	     onClick={this.onMapClick}
+	     ...
+        >
+          {places.map(place => (
+	    <Marker onClick={this.onMarkerClick}
+		    name={place.name}
+                    category={place.category}
+	            position={place.location}
+		    key={place.id}
+	    /> 
+	  ))}
+
+          {places.map(place => (
+	    <InfoWindow marker={this.state.activeMarker}
+	                visible={this.state.showingInfoWindow}
+                        onClose={this.onInfoWindowClose}
+	                key={place.id}
+            >
+	      <div>
+		<h4>{this.state.selectedPlace.name}</h4>
+                <p>{this.state.selectedPlace.category}</p>
+	      </div>
+	    </InfoWindow>
+	  ))}		    
+	</Map>
+     </div>
+  </div>
+);
+```
+
+All markers are showing and a popup works perfectly. Mission accomplished!
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534192852/neighborhood_map_11_qki1a8.png)
+***
+
+
 
 ## 11.
 ## 12.
