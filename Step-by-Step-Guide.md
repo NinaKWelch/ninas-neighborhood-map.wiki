@@ -986,12 +986,59 @@ Now we get to select places based on categoryId.
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534112967/neighborhood_map_8_usz2hd.png)
 ***
 
+## 9. Fetching info from Google Maps API
+
+I want to use [Google Maps Javascript API](https://developers.google.com/maps/documentation/javascript/tutorial) to create the map with some markers and popup info. 
+
+To do so, you must be registered as a developer and get an **api key** for displaying the map.
+
+As with Foursquare, I will be using a component form the [NPM](https://www.npmjs.com/) library called [Google Maps React](https://github.com/fullstackreact/google-maps-react) to fetch the information.
+
+To install the library, run `npm install --save google-maps-react`
+
+Then, let's test it by adding some code to `App.js`
+
+1. Open `MapContainer` component and import `Map` and `GoogleApiWrapper` components
+2. Add `Map` component inside `return` method with `google={this.props.google} and `zoom={14}` properties
+3. Add the `apiKey`
+
+```
+import React, { Component } from 'react';
+import { Map, GoogleApiWrapper } from 'google-maps-react';
+
+class MapContainer extends React.Component {
+  render() {
+    return (
+      <div className="map-container">
+	<Map google={this.props.google} zoom={14}/>
+      </div>
+    );
+  }
+}
+
+export default GoogleApiWrapper({
+  apiKey: ('AIzaSyBEebNuPToeZlDMcVVggVAxAwc3NTnNB_4')
+})(MapContainer);
+```
+
+The map container needs height parameter to be seen, so let's add this to `index.css` 
+
+```
+.map-container {
+  height: 350px;
+  background: #ccc;
+}
+```
+Now we can see the map, but it is centred in **San Francisco**.
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534176283/neighborhood_map_9_foyown.png)
+***
 
 
-
-
-## 9.
 ## 10.
+## 11.
+## 12.
 ***
 
 
@@ -999,7 +1046,7 @@ OLD
 
 ## 6. Loading Google Map React
 
-I will be using [Google Maps React](https://github.com/google-map-react/google-map-react) dependency for the maps.
+
 To install, go to the `my-apps` folder and run `npm install --save google-maps-react`.
 
 Once Google Map React has been installed, create a `MapContainer.js` component where we can load the map. 
