@@ -999,7 +999,7 @@ To install the library, run `npm install --save google-maps-react`
 Then, let's test it by adding some code to `App.js`
 
 1. Open `MapContainer` component and import `Map` and `GoogleApiWrapper` components
-2. Add `Map` component inside `return` method with `google={this.props.google} and `zoom={14}` properties
+2. Add `Map` component inside `return` method for the google map itself with some heigh, zoom, center and style properties. The map has the same height as it's container.
 3. Add the `apiKey`
 
 ```
@@ -1008,9 +1008,21 @@ import { Map, GoogleApiWrapper } from 'google-maps-react';
 
 class MapContainer extends React.Component {
   render() {
+
+  const style = {
+    height: 350
+  }
+
     return (
       <div className="map-container">
-	<Map google={this.props.google} zoom={14}/>
+	<Map google={this.props.google} 
+             zoom={15}
+	     style={style}
+             initialCenter={{
+		lat: 51.501757,
+		lng: -0.203186
+	     }}
+        />
       </div>
     );
   }
@@ -1021,7 +1033,7 @@ export default GoogleApiWrapper({
 })(MapContainer);
 ```
 
-The map container needs height parameter to be seen, so let's add this to `index.css` 
+The map container needs to have the same height as the map, so let's add this to `index.css` 
 
 ```
 .map-container {
@@ -1029,14 +1041,79 @@ The map container needs height parameter to be seen, so let's add this to `index
   background: #ccc;
 }
 ```
-Now we can see the map, but it is centred in **San Francisco**.
+Now we can see the map and it is centred on **Holland park**.
 
 ***
-![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534176283/neighborhood_map_9_foyown.png)
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534176577/neighborhood_map_9_lfaleu.png)
 ***
 
+The map seems to disable the drop down selection, so will have to look at that later on.
 
-## 10.
+## 10. Adding Markers and Info Windows
+
+The Google Maps React comes with ready made components for markers and info windows. Let's include them in the import to `MapContainer` component.
+
+```
+import { Map, InfoWindow, Marker, GoogleApiWrapper } from 'google-maps-react';
+```
+
+Next, we need to add a `state` to the InfoWindow, Marker and what will be shown, when a marker is clicked.
+
+```
+class MapContainer extends React.Component {
+ state = {
+    showingInfoWindow: false,
+    activeMarker: {},
+    selectedPlace: {}
+  }
+  ...
+}
+```
+
+Then we need a function to handle the click and set the state.
+
+```
+onMarkerClick = (props, marker, e) => {
+  this.setState({
+    selectedPlace: props,
+    activeMarker: marker,
+    showingInfoWindow: true
+  });
+}
+```
+
+Let's also add a variable for the coordinates inside the `render` function.
+
+```
+const pos = {lat: 51.501757, lng: -0.203186}
+``` 
+
+Lastly, let's add the `Marker` and `InfoWindow` components as children to the `Map` component.
+
+```
+<Map google={this.props.google} ... >
+  <Marker onClick={this.onMarkerClick}
+          name={'Holland Park'}
+	  address={'Ilchester Place'}
+	  position={pos}
+  />
+
+  <InfoWindow marker={this.state.activeMarker}
+	      visible={this.state.showingInfoWindow}>
+    <div>
+      <h4>{this.state.selectedPlace.name}</h4>
+      <p>{this.state.selectedPlace.address}</p>
+    </div>
+  </InfoWindow>
+</Map>
+```
+
+Here we have it. There is a marker and a popup when we click it.
+
+***
+![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534184085/neighborhood_map_10_zflhah.png)
+***
+
 ## 11.
 ## 12.
 ***
@@ -1160,3 +1237,4 @@ To install run `npm install --save module-name`
 * [Functional Components vs. Stateless ](https://tylermcginnis.com/functional-components-vs-stateless-functional-components-vs-stateless-components/)
 * [Fetching API Data with React.JS](https://blog.hellojs.org/fetching-api-data-with-react-js-460fe8bbf8f2)
 * [How to fetch data in React](https://www.robinwieruch.de/react-fetching-data/)
+* [How to Write a Google Maps React Component](https://www.fullstackreact.com/articles/how-to-write-a-google-maps-react-component/)
