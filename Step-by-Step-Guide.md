@@ -1193,6 +1193,13 @@ All markers are showing and a popup works perfectly. Mission accomplished!
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534192852/neighborhood_map_11_qki1a8.png)
 ***
 
+Three problems remain:
+
+1. The height of the map container div set to 100% in `index.js` line 121 of the `google-maps-react` node module and that is overlapping out filter element so it doesn't work. I have changed that for now, but I have to find a way to do it inside the app. 
+
+2. Places get filtered nicely, but the popups get stuck.
+
+3. The initial filtering of places needs to be set, so I only get places that I want.
 
 
 ## 11.
