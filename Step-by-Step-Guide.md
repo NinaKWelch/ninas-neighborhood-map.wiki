@@ -980,11 +980,27 @@ class MapFilterFS extends React.Component {
 }
 ```
 
-Now we get to select places based on categoryId.
+Now we get to select places based on `categoryId`.
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534112967/neighborhood_map_8_usz2hd.png)
 ***
+
+The only problem is, the initial selection is much wider. To fix this, let's create allCategories` variable in `App.js` and pass that as an argument for `updatePlaces()` function inside `componentDidMount()`
+
+```
+const allCategories = "4bf58dd8d48988d1f2931735,4d4b7105d754a06374d81259,4f4528bc4b90abdf24c9de85,4bf58dd8d48988d15a941735,4bf58dd8d48988d181941735";
+
+class App extends Component {
+ ...
+  componentDidMount() {
+    this.updatePlaces(allCategories);
+  }
+  ...
+}
+```
+
+Now, only our chosen categories are listed.
 
 ## 9. Fetching info from Google Maps API
 
