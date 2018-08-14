@@ -1047,7 +1047,13 @@ Now we can see the map and it is centred on **Holland park**.
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534176577/neighborhood_map_9_lfaleu.png)
 ***
 
-The map seems to disable the drop down selection, so will have to look at that later on.
+However, the map disables the drop down selection, because the height of the map container div set to position `absolute` and height of `100%` in `index.js` line 121 of the `google-maps-react` node module and that is overlapping the filter element so it doesn't work. To fix this, we need to give the parent `section` element a `relative` position.
+
+```
+section {
+  position: relative;
+}
+```
 
 ## 10. Adding Markers and Info Windows
 
@@ -1195,14 +1201,27 @@ All markers are showing and a popup works perfectly. Mission accomplished!
 
 Three problems remain:
 
-1. The height of the map container div set to 100% in `index.js` line 121 of the `google-maps-react` node module and that is overlapping out filter element so it doesn't work. I have changed that for now, but I have to find a way to do it inside the app. 
+1. 
 
 2. Places get filtered nicely, but the popups get stuck.
 
 3. The initial filtering of places needs to be set, so I only get places that I want.
 
 
-## 11.
+## 11. Redefining Locations
+
+At the moment the initial locations are  wider than what I have specified in the `all` variable. Before fixing this, I would like to redefine the location filters, so they only show places that are somehow related to the park  itself (apart form the museums).
+
+Looking at the list, the museums and gardens are ok, but for the other options, I would like to limit them somewhat:
+
+For sports, I would only like tennis courts (4e39a956bd410d7aed40cbc3), outdoor gyms (58daa1558bbb0b01f18ec203), cycle hires (4e4c9077bd41f78e849722f9) and playgrounds (4bf58dd8d48988d1e7941735)
+
+For arts and music, I would only like opera houses (4bf58dd8d48988d136941735) and art galleries (4bf58dd8d48988d1e2931735)
+
+For Restaurants and cafes only restaurants (4bf58dd8d48988d1c4941735) and cafes (4bf58dd8d48988d16d941735)
+
+
+
 ## 12.
 ***
 
