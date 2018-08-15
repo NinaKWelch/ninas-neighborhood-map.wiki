@@ -1138,187 +1138,122 @@ Here we have it. There is a marker and a popup when we click it!
 
 If only it was that simple! 
 
-Next, let's try to fetch this information from the places array, before using the info from FourSquare.
+Next, let's try to fetch this information from the `items` array.
 
 First, we need to add the array to `MapContainer` in `App.js`.
 
 ```
 <section>
-  <MapContainer places={places} />
+  <MapContainer items={items} />
 </section>
 ```
 
-Now that it is available to use, we need to map places in `MapContainer` so that each place has it's own marker and popup window. Each component must be mapped separately and each place needs to have an unique key. 
-
-To make the pop up window close when the `x` is clicked we need to add `onMapClick` method to the `Map` component and `onInfoWindowClose` to `InfoWindow` component and the functions.
+Now that it is available to use, we need to map items in `MapContainer` so that each one has it's own marker and popup window. Each component must be mapped separately and each place needs to have an unique key. 
 
 ```
 class MapContainer extends React.Component {
   ...
-  onMapClick = () => {
-    if (this.state.showingInfoWindow) {
-      this.setState({ 
-        showingInfoWindow: false,
-	activeMarker: null
-      });
+
+  render() {
+    ...
+    const style = {
+      height: 350
     }
-  }
-
-  onInfoWindowClose = () => {
-    this.setState({
-      showingInfoWindow: false,
-      activeMarker: null
-    })
-  }
-
-render() {
-  ...
-  const { places } = this.props
+    
+    const { items, google } = this.props
   
-  return (
-    <div className="map-container">
-      <div id="map">
-	<Map google={this.props.google}
-	     onClick={this.onMapClick}
-	     ...
-        >
-          {places.map(place => (
-	    <Marker onClick={this.onMarkerClick}
-		    name={place.name}
-                    category={place.category}
-	            position={place.location}
-		    key={place.id}
-	    /> 
-	  ))}
+    return (
+      <div className="map-container">
+        <div id="map">
+	  <Map  google={google}
+		zoom={15}
+		style={style}
+		initialCenter={{lat: 51.501757,lng: -0.203186}}>
 
-          {places.map(place => (
+            {items.map(item => (
+	      <Marker key={item.id}
+		      onClick={this.onMarkerClick}
+		      name={item.name}
+		      category={item.categories[0].name}
+		      position={{lat: item.location.lat, lng: item.location.lng}}/>
+            ))}
+
 	    <InfoWindow marker={this.state.activeMarker}
-	                visible={this.state.showingInfoWindow}
-                        onClose={this.onInfoWindowClose}
-	                key={place.id}
-            >
+			visible={this.state.showingInfoWindow}>
 	      <div>
-		<h4>{this.state.selectedPlace.name}</h4>
-                <p>{this.state.selectedPlace.category}</p>
+	        <h4>{this.state.selectedPlace.name}</h4>
+	        <p>{this.state.selectedPlace.category}</p>
 	      </div>
-	    </InfoWindow>
-	  ))}		    
-	</Map>
-     </div>
-  </div>
+            </InfoWindow>	    
+          </Map>
+       </div>
+    </div>
+  ...
 );
 ```
 
-All markers are showing and a popup works perfectly. Mission accomplished!
+All markers are showing and a popup works, but if items are filtered, the popup window stays.
+
+To fix this, let's add a lifecycle event above the `render` method that will clear the pop up when items change.
+
+```
+componentWillReceiveProps() {
+  this.setState({
+    showingInfoWindow: false
+  });
+}
+```
 
 ***
 ![](http://res.cloudinary.com/ninaw/image/upload/c_scale,w_320/v1534192852/neighborhood_map_11_qki1a8.png)
 ***
 
-Three problems remain:
-
-1. 
-
-2. Places get filtered nicely, but the popups get stuck.
-
-3. The initial filtering of places needs to be set, so I only get places that I want.
-
-
 ## 11. Redefining Locations
 
 At the moment the initial locations are  wider than what I have specified in the `all` variable. Before fixing this, I would like to redefine the location filters, so they only show places that are somehow related to the park  itself (apart form the museums).
 
-Looking at the list, the museums and gardens are ok, but for the other options, I would like to limit them somewhat:
+Looking at the list, the museums and gardens are ok, but for the other options, I would like to limit them to these FourSquare categories:
 
-For sports, I would only like tennis courts (4e39a956bd410d7aed40cbc3), outdoor gyms (58daa1558bbb0b01f18ec203), cycle hires (4e4c9077bd41f78e849722f9) and playgrounds (4bf58dd8d48988d1e7941735)
+For sports, I would only like 
+* tennis courts (4e39a956bd410d7aed40cbc3)
+* outdoor gyms (58daa1558bbb0b01f18ec203)
+* cycle hires (4e4c9077bd41f78e849722f9)
+* playgrounds (4bf58dd8d48988d1e7941735)
 
-For arts and music, I would only like opera houses (4bf58dd8d48988d136941735) and art galleries (4bf58dd8d48988d1e2931735)
+For arts and music, I would only like 
+* opera houses (4bf58dd8d48988d136941735)
+* art galleries (4bf58dd8d48988d1e2931735)
 
-For Restaurants and cafes only restaurants (4bf58dd8d48988d1c4941735) and cafes (4bf58dd8d48988d16d941735)
+For Restaurants and cafes only 
+* restaurants (4bf58dd8d48988d1c4941735)
+* cafes (4bf58dd8d48988d16d941735)
 
+These changes need to be made to the category variables in `MapFilterFS`
 
+To limit what is shown initially:
 
-## 12.
-***
-
-
-OLD
-
-## 6. Loading Google Map React
-
-
-To install, go to the `my-apps` folder and run `npm install --save google-maps-react`.
-
-Once Google Map React has been installed, create a `MapContainer.js` component where we can load the map. 
-
-```
-import React, { Component } from 'react';
-import {Map, InfoWindow, Marker, GoogleApiWrapper} from 'google-maps-react';
-
-export class MapContainer extends Component {
-  render() {
-    return (
-      <div className="map-container">
-        <div id="map">
-          <Map google={this.props.google}
-               style={style}
-               initialCenter={{
-                lat: 51.501757,
-                lng: -0.203186
-              }}
-               zoom={15}
-           >
-
-            <Marker onClick={this.onMarkerClick} 
-              name={'Holland Park'} />
-
-            <InfoWindow onClose={this.onInfoWindowClose}>
-              <div><h1>Holland Park</h1></div>
-            </InfoWindow>
-          </Map>
-        </div>
-      </div>
-    );
-  }
-}
-
-export default GoogleApiWrapper({
-  apiKey: ('api key goes here')
-})(MapContainer)
-```
-
-Then we import the component to `App.js`
+1. Add `allCategories` variable to `App.js`. 
+2. Add `allCategories` as an argument to `updatePlaces` function in `componentDidMount()` lifecycle event
 
 ```
-import MapContainer from './MapContainer';
+const allCategories = "4bf58dd8d48988d136941735,4bf58dd8d48988d1e2931735,4e39a956bd410d7aed40cbc3,58daa1558bbb0b01f18ec203,4e4c9077bd41f78e849722f9,4bf58dd8d48988d1e7941735,4bf58dd8d48988d15a941735,4bf58dd8d48988d181941735,4bf58dd8d48988d1c4941735,4bf58dd8d48988d16d941735";
 
 class App extends Component {
-  render() {
-    return (
-        <div className="map-container">
-          <MapContainer/>
-        </div>
-    );
-  }
-}
-```
-
-## 6. Adding Map Markers
-
-To add markers, let's first move the `location` array into the `MapContainer` component and then create states for the query, markers and infoWindow. 
-
-```
-export class MapContainer extends Component {
-  state = {
-    query: '',
-    markers: [],
-    infoWindow: new this.props.google.maps.InfoWindow,
-    locations: [...the array goes here...]
+  ...
+  componentDidMount() {
+    this.updatePlaces(allCategories);
   }
   ...
 }
 ```
 
+Now we only see only the places in our selected categories when the app loads.
+
+## 12.
+
+
+
+***
 ***
 
 ## TODO
