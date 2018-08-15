@@ -1210,7 +1210,7 @@ componentWillReceiveProps() {
 
 ## 11. Redefining Locations
 
-At the moment the initial locations are  wider than what I have specified in the `all` variable. Before fixing this, I would like to redefine the location filters, so they only show places that are somehow related to the park  itself (apart form the museums).
+At the moment the initial location selection is wider than what I have specified in the `all` variable. Before fixing this, I would like to redefine the location filters, so they only show places that are somehow related to the park itself (apart form the museums).
 
 Looking at the list, the museums and gardens are ok, but for the other options, I would like to limit them to these FourSquare categories:
 
@@ -1228,7 +1228,7 @@ For Restaurants and cafes only
 * restaurants (4bf58dd8d48988d1c4941735)
 * cafes (4bf58dd8d48988d16d941735)
 
-These changes need to be made to the category variables in `MapFilterFS`
+These changes need to be made to the category variables in `MapFilterFS`.
 
 To limit what is shown initially:
 
