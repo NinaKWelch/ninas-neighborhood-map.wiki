@@ -1247,13 +1247,12 @@ class App extends Component {
 }
 ```
 
-Now we only see only the places in our selected categories when the app loads.
+Now, when the app loads, we only see places in the categories we have chosen. 
 
-## 12.
+## 12. Displaying info about the location
 
+At the moment, list items are not clickable nor do they show any additional info.
 
-
-***
 ***
 
 ## TODO
@@ -1295,4 +1294,4 @@ To install run `npm install --save module-name`
 * [Functional Components vs. Stateless ](https://tylermcginnis.com/functional-components-vs-stateless-functional-components-vs-stateless-components/)
 * [Fetching API Data with React.JS](https://blog.hellojs.org/fetching-api-data-with-react-js-460fe8bbf8f2)
 * [How to fetch data in React](https://www.robinwieruch.de/react-fetching-data/)
-* [How to Write a Google Maps React Component](https://www.fullstackreact.com/articles/how-to-write-a-google-maps-react-component/)
+* [Changing Color of New Google Markers](https://stackoverflow.com/questions/22154188/changing-color-of-new-google-markers-google-js-api-v3)
