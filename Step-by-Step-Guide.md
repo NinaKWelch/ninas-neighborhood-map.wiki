@@ -1249,9 +1249,109 @@ class App extends Component {
 
 Now, when the app loads, we only see places in the categories we have chosen. 
 
-## 12. Displaying info about the location
+## 12. Highlighting the active marker
 
-At the moment, list items are not clickable nor do they show any additional info.
+When one of the places on the list is clicked, we would like the corresponding marker to change color.
+
+At the moment, none of the list items are clickable. Let's add an `onClick` method to the list items in `PlaceFC.js`.
+
+```
+<li className="places-list-item flex-container" onClick={this.showInfo}></li>
+```
+
+Next, we need the `showInfo` function to define, which marker we want to activate. We'll use the `item.location` method as this is the required parameter for making queries via the API. 
+
+```
+showInfo = (event) => {
+  event.target = this.props.item.location
+}
+```
+Next we need to go to `App.js`, which is the parent component for the list of places and the map. 
+
+1. The query will need a state method, because it will changed based on our selection. This will be an empty array.
+2. We'll need a function to fetch the information form the API based on the location of the query and we only want one result.
+3. We need to pass the new state to the `MapContainer`
+4. We need to pass the function to `PlaceFS.js`
+
+```
+class App extends Component {
+  state = {
+    items: [],
+    activeItem: []
+  }
+  ...
+  showInfoOnMap = (query) => {
+    let params = {
+      "ll": query.lat + ',' + query.lng,
+      "limit": 1
+  };
+  foursquare.venues.getVenues(params)
+    .then(res => {
+      this.setState({ activeItem: res.response.venues });
+    });
+  }  
+
+  render() {
+    const { items, activeItem } = this.state
+    return (
+      ...
+      <section>
+	<MapContainer items={items} activeItem={activeItem}/>
+      </section>
+      <main>
+	<MapFilterFS items={items} updatePlaces={this.updatePlaces} showInfoOnMap={this.showInfoOnMap}/>
+      </main>
+      ...
+    );
+  }
+}
+```
+
+Then we need to go back to `Place.js` and add pass our query as the argument for `showInfoOnMap` function.
+
+```
+showInfo = (event) => {
+  event.target = this.props.item.location
+  this.props.showInfoOnMap(event.target)
+}
+```
+
+Now that the query is set up and working, we need to place the `activeItem` array on the map in `MapContainer`.
+To make it different form the rest of the markers, we'll use another color marker from. the Google Maps API library. The marker will sit on top of the existing marker for now.
+
+```
+render() {
+  ...
+  const { items, activeItem, google } = this.props
+  ...
+  return (
+    ...
+      <Map ...>
+        {items.map(item ...)}
+        {activeItem.map(item => (
+          <Marker key={item.id}
+	          name={item.name}
+		  category={item.categories[0].name}
+		  position={{lat: item.location.lat, lng: item.location.lng}}
+		  icon={'http://maps.google.com/mapfiles/ms/micons/pink-dot.png'}
+	  />
+	))}
+        ...
+      </Map>
+    ...
+  )
+}
+```
+
+
+
+
+
+
+
+
+
+
 
 ***
 
