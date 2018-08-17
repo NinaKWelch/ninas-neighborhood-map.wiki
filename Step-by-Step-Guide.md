@@ -1266,6 +1266,7 @@ showInfo = (event) => {
   event.target = this.props.item.location
 }
 ```
+
 Next we need to go to `App.js`, which is the parent component for the list of places and the map. 
 
 1. The query will need a state method, because it will changed based on our selection. This will be an empty array.
@@ -1309,6 +1310,16 @@ class App extends Component {
 
 Then we need to go back to `Place.js` and add pass our query as the argument for `showInfoOnMap` function.
 
+First, we need to pass the function via `MapFilterFS.js`. 
+
+```
+<ul>
+  {items.map(item => (<PlaceFS item={item} key={item.id} showInfoOnMap={this.props.showInfoOnMap}/>))}
+</ul>
+```
+
+Then add it to `showInfo` function is `PlaceFs.js` with the place location as the argument.
+
 ```
 showInfo = (event) => {
   event.target = this.props.item.location
@@ -1343,12 +1354,40 @@ render() {
 }
 ```
 
+Done! If you click on any of the list items, a different color marker will pop up in the right location, but (always a but!) it won't clear when you change the filter.
 
+To fix this, we need to add a lifecycle event to `App.js`. 
 
+```
+componentDidUpdate(prevProps, prevState) {
+  if (prevState.items !== this.state.items) {
+    this.setState({ activeItem: [] });
+  }
+}
+```
+Now, when the component updates, the activeItem array is cleared and the marker disappears.
 
+## 12. Highlighting a clicked marker
 
+We can also use the `activeItem` array to highlight the marker when it is clicked. 
 
+First, let's pass the `showInfoOnMap` function to `MapContainer` in `App.js`
 
+```
+<section>
+  <MapContainer items={items} activeItem={activeItem} showInfoOnMap={this.showInfoOnMap}/>
+</section>
+```
+
+Then, we add `showInfoOnMap` to the `onMarkerClick` function with the position as the argument.
+
+```
+onMarkerClick = (props, marker, event) => {
+  event.target = props.position;
+  this.props.showInfoOnMap(event.target);
+  ...
+}
+```
 
 
 
