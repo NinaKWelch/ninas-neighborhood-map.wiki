@@ -40,5 +40,3 @@ If you are having any problems submitting your project, please contact Udacity.
 * [API Wiki](https://www.mediawiki.org/wiki/API:Main_page)
 * [Google Maps Street View Service](https://developers.google.com/maps/documentation/javascript/streetview)
 * [Google Maps](https://developers.google.com/maps/documentation/)
-* []()
-* []()
